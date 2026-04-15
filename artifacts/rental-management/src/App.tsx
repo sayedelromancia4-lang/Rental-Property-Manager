@@ -11,6 +11,7 @@ import TenantDetail from "@/pages/tenant-detail";
 import Contracts from "@/pages/contracts";
 import ContractDetail from "@/pages/contract-detail";
 import Payments from "@/pages/payments";
+import ApartmentsReport from "@/pages/apartments-report";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -34,6 +35,7 @@ function Router() {
         <Route path="/contracts" component={Contracts} />
         <Route path="/contracts/:id" component={ContractDetail} />
         <Route path="/payments" component={Payments} />
+        <Route path="/reports/apartments" component={ApartmentsReport} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

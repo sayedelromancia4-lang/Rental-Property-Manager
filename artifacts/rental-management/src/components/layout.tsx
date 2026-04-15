@@ -5,6 +5,7 @@ import {
   Users, 
   FileText, 
   CreditCard,
+  BarChart3,
   Menu,
   X
 } from "lucide-react";
@@ -18,6 +19,7 @@ const navigation = [
   { name: "المستأجرون", href: "/tenants", icon: Users },
   { name: "العقود", href: "/contracts", icon: FileText },
   { name: "الدفعات", href: "/payments", icon: CreditCard },
+  { name: "تقرير الشقق", href: "/reports/apartments", icon: BarChart3 },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
