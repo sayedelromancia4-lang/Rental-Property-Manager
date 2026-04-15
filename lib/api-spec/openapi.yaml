@@ -3,20 +3,29 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Rental Management API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: apartments
+    description: Apartment operations
+  - name: tenants
+    description: Tenant operations
+  - name: contracts
+    description: Contract operations
+  - name: payments
+    description: Payment operations
+  - name: dashboard
+    description: Dashboard summary operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,440 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/upcoming-payments:
+    get:
+      operationId: getUpcomingPayments
+      tags: [dashboard]
+      summary: Get upcoming payments in next 30 days
+      responses:
+        "200":
+          description: Upcoming payments list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UpcomingPayment"
+
+  /apartments:
+    get:
+      operationId: listApartments
+      tags: [apartments]
+      summary: List all apartments
+      responses:
+        "200":
+          description: List of apartments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Apartment"
+    post:
+      operationId: createApartment
+      tags: [apartments]
+      summary: Create a new apartment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApartmentBody"
+      responses:
+        "201":
+          description: Created apartment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Apartment"
+
+  /apartments/{id}:
+    get:
+      operationId: getApartment
+      tags: [apartments]
+      summary: Get apartment by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Apartment details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Apartment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateApartment
+      tags: [apartments]
+      summary: Update an apartment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApartmentBody"
+      responses:
+        "200":
+          description: Updated apartment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Apartment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteApartment
+      tags: [apartments]
+      summary: Delete an apartment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /tenants:
+    get:
+      operationId: listTenants
+      tags: [tenants]
+      summary: List all tenants
+      responses:
+        "200":
+          description: List of tenants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tenant"
+    post:
+      operationId: createTenant
+      tags: [tenants]
+      summary: Create a new tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTenantBody"
+      responses:
+        "201":
+          description: Created tenant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+
+  /tenants/{id}:
+    get:
+      operationId: getTenant
+      tags: [tenants]
+      summary: Get tenant by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Tenant details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateTenant
+      tags: [tenants]
+      summary: Update a tenant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTenantBody"
+      responses:
+        "200":
+          description: Updated tenant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteTenant
+      tags: [tenants]
+      summary: Delete a tenant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /contracts:
+    get:
+      operationId: listContracts
+      tags: [contracts]
+      summary: List all contracts
+      responses:
+        "200":
+          description: List of contracts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contract"
+    post:
+      operationId: createContract
+      tags: [contracts]
+      summary: Create a new contract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContractBody"
+      responses:
+        "201":
+          description: Created contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+
+  /contracts/{id}:
+    get:
+      operationId: getContract
+      tags: [contracts]
+      summary: Get contract by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contract details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateContract
+      tags: [contracts]
+      summary: Update a contract
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContractBody"
+      responses:
+        "200":
+          description: Updated contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+    delete:
+      operationId: deleteContract
+      tags: [contracts]
+      summary: Delete a contract
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /payments:
+    get:
+      operationId: listPayments
+      tags: [payments]
+      summary: List all payments
+      responses:
+        "200":
+          description: List of payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+    post:
+      operationId: createPayment
+      tags: [payments]
+      summary: Record a new payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentBody"
+      responses:
+        "201":
+          description: Created payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+
+  /payments/{id}:
+    get:
+      operationId: getPayment
+      tags: [payments]
+      summary: Get payment by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payment details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updatePayment
+      tags: [payments]
+      summary: Update a payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentBody"
+      responses:
+        "200":
+          description: Updated payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+    delete:
+      operationId: deletePayment
+      tags: [payments]
+      summary: Delete a payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /contracts/{id}/payments:
+    get:
+      operationId: getContractPayments
+      tags: [payments]
+      summary: Get all payments for a contract
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payments for contract
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +477,358 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Apartment:
+      type: object
+      properties:
+        id:
+          type: integer
+        unitNumber:
+          type: string
+          description: Apartment unit number (e.g., "101", "A2")
+        floor:
+          type: integer
+          description: Floor number
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        area:
+          type: number
+          description: Area in square meters
+        status:
+          type: string
+          enum: [available, rented, maintenance]
+          description: Current apartment status
+        monthlyRent:
+          type: number
+          description: Monthly rent amount
+        description:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - unitNumber
+        - floor
+        - bedrooms
+        - bathrooms
+        - area
+        - status
+        - monthlyRent
+        - createdAt
+        - updatedAt
+
+    CreateApartmentBody:
+      type: object
+      properties:
+        unitNumber:
+          type: string
+        floor:
+          type: integer
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        area:
+          type: number
+        status:
+          type: string
+          enum: [available, rented, maintenance]
+        monthlyRent:
+          type: number
+        description:
+          type: string
+          nullable: true
+      required:
+        - unitNumber
+        - floor
+        - bedrooms
+        - bathrooms
+        - area
+        - status
+        - monthlyRent
+
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+          nullable: true
+        nationalId:
+          type: string
+          description: National ID number
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - phone
+        - nationalId
+        - createdAt
+        - updatedAt
+
+    CreateTenantBody:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+          nullable: true
+        nationalId:
+          type: string
+        notes:
+          type: string
+          nullable: true
+      required:
+        - name
+        - phone
+        - nationalId
+
+    Contract:
+      type: object
+      properties:
+        id:
+          type: integer
+        apartmentId:
+          type: integer
+        tenantId:
+          type: integer
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        monthlyRent:
+          type: number
+        depositAmount:
+          type: number
+        paymentDayOfMonth:
+          type: integer
+          description: Day of the month when rent is due (1-31)
+        status:
+          type: string
+          enum: [active, expired, terminated]
+        notes:
+          type: string
+          nullable: true
+        apartment:
+          $ref: "#/components/schemas/Apartment"
+          nullable: true
+        tenant:
+          $ref: "#/components/schemas/Tenant"
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - apartmentId
+        - tenantId
+        - startDate
+        - endDate
+        - monthlyRent
+        - depositAmount
+        - paymentDayOfMonth
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateContractBody:
+      type: object
+      properties:
+        apartmentId:
+          type: integer
+        tenantId:
+          type: integer
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        monthlyRent:
+          type: number
+        depositAmount:
+          type: number
+        paymentDayOfMonth:
+          type: integer
+        status:
+          type: string
+          enum: [active, expired, terminated]
+        notes:
+          type: string
+          nullable: true
+      required:
+        - apartmentId
+        - tenantId
+        - startDate
+        - endDate
+        - monthlyRent
+        - depositAmount
+        - paymentDayOfMonth
+        - status
+
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+        contractId:
+          type: integer
+        amount:
+          type: number
+        dueDate:
+          type: string
+          format: date
+        paidDate:
+          type: string
+          format: date
+          nullable: true
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        paymentMethod:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        contract:
+          $ref: "#/components/schemas/Contract"
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - contractId
+        - amount
+        - dueDate
+        - status
+        - createdAt
+        - updatedAt
+
+    CreatePaymentBody:
+      type: object
+      properties:
+        contractId:
+          type: integer
+        amount:
+          type: number
+        dueDate:
+          type: string
+          format: date
+        paidDate:
+          type: string
+          format: date
+          nullable: true
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        paymentMethod:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required:
+        - contractId
+        - amount
+        - dueDate
+        - status
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalApartments:
+          type: integer
+        rentedApartments:
+          type: integer
+        availableApartments:
+          type: integer
+        maintenanceApartments:
+          type: integer
+        totalMonthlyRevenue:
+          type: number
+        totalCollectedThisMonth:
+          type: number
+        totalPendingThisMonth:
+          type: number
+        totalOverdue:
+          type: number
+        activeContracts:
+          type: integer
+        expiringContractsThisMonth:
+          type: integer
+      required:
+        - totalApartments
+        - rentedApartments
+        - availableApartments
+        - maintenanceApartments
+        - totalMonthlyRevenue
+        - totalCollectedThisMonth
+        - totalPendingThisMonth
+        - totalOverdue
+        - activeContracts
+        - expiringContractsThisMonth
+
+    UpcomingPayment:
+      type: object
+      properties:
+        contractId:
+          type: integer
+        apartmentUnit:
+          type: string
+        tenantName:
+          type: string
+        dueDate:
+          type: string
+          format: date
+        amount:
+          type: number
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+      required:
+        - contractId
+        - apartmentUnit
+        - tenantName
+        - dueDate
+        - amount
+        - status
